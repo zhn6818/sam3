@@ -3381,7 +3381,7 @@ class Sam3MultiplexTrackingWithInteractivity(Sam3MultiplexTracking):
         # Create singleton multiplex state and remux extracted tensors
         new_multiplex_state = self.tracker.multiplex_controller.get_state(
             num_valid_entries=1,
-            device=source_state.get("device", "cuda"),
+            device=source_state.get("device", "cuda" if torch.cuda.is_available() else ("mps" if torch.backends.mps.is_available() else "cpu")),
             dtype=torch.float32,
             random=False,
             object_ids=[obj_id],
